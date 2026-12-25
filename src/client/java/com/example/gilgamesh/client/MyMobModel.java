@@ -14,11 +14,9 @@ public class MyMobModel extends HierarchicalModel<MyMobEntity> {
 
 	private ModelPart mfFind(ModelPart p, String name) {
 		if (p.hasChild(name)) return p.getChild(name);
-		for (ModelPart c : p.getAllParts().values()) {
-			ModelPart r = mfFind(c, name);
-			if (r != null) return r;
-		}
-		return null;
+		ModelPart[] out = { null };
+		p.getAllParts().forEach(c -> { if (out[0] == null) out[0] = mfFind(c, name); });
+		return out[0];
 	}
 	private final ModelPart root;
 	private final ModelPart p_head;
@@ -117,15 +115,6 @@ public MyMobModel(ModelPart root) {
 		}
 		int last = (frames - 1) * stride + 1;
 		for (int i = 0; i < nb * 3; i++) out[i] = kf[last + i];
-	}
-
-	private ModelPart mfFind(ModelPart p, String name) {
-		if (p.hasChild(name)) return p.getChild(name);
-		for (ModelPart c : p.getAllParts().values()) {
-			ModelPart r = mfFind(c, name);
-			if (r != null) return r;
-		}
-		return null;
 	}
 
 	private void applyBones(float[] angles, float scale) {
