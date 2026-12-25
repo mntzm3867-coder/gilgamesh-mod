@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = GodWandAdvancements.class, remap = false)
 public abstract class GwAdvancementBlocker {
 	@Inject(method = "award", at = @At("HEAD"), cancellable = true)
-	private void mfNoAward(Entity who, String id, CallbackInfo ci) {
+	private static void mfNoAward(Entity who, String id, CallbackInfo ci) {
 		ci.cancel();
 	}
 }
