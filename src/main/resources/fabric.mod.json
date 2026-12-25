@@ -1,9 +1,8 @@
 {
 	"schemaVersion": 1,
-	"id": "modid",
+	"id": "gilgamesh",
 	"version": "${version}",
-	"name": "Example Mod",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"name": "جلجامش",
 	"authors": [
 		"Me!"
 	],
@@ -11,28 +10,31 @@
 		"homepage": "https://fabricmc.net/",
 		"sources": "https://github.com/FabricMC/fabric-example-mod"
 	},
-	"license": "CC0-1.0",
-	"icon": "assets/modid/icon.png",
+	"license": "MIT",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"com.example.ExampleMod"
+			"com.example.gilgamesh.OptArmor",
+			"com.example.gilgamesh.MyMob",
+			"com.example.gilgamesh.Hud",
+			"com.example.gilgamesh.OptGwweapon"
 		],
 		"client": [
-			"com.example.client.ExampleModClient"
+			"com.example.gilgamesh.client.OptArmorClient",
+			"com.example.gilgamesh.client.MyMobClient",
+			"com.example.gilgamesh.client.HudClient",
+			"com.example.gilgamesh.client.OptGwweaponClient"
 		]
 	},
 	"mixins": [
-		"modid.mixins.json",
-		{
-			"config": "modid.client.mixins.json",
-			"environment": "client"
-		}
+		"gilgamesh.mixins.json"
 	],
 	"depends": {
 		"fabricloader": ">=0.20.1",
-		"minecraft": "~26.4.1",
-		"java": ">=25",
-		"fabric-api": "*"
-	}
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*",
+		"godwand": "*"
+	},
+	"credits": "قدرات/أشكال/أصوات God Wand — مضمّن (Loom include) بإذن صاحب المود GodWand Team — أصول God Wand (c) 2026 HyIsNoob — كود God Wand مرخص MIT"
 }

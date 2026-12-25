@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "fabric:load_conditions": [
+    {
+      "condition": "gilgamesh:never"
+    }
+  ]
+}

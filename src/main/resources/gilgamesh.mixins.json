@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "com.example.gilgamesh.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "GwAdvancementBlocker"
+  ],
+  "client": [
+    "GwWheelBlocker"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
