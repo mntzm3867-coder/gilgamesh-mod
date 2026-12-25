@@ -66,7 +66,7 @@ public class Hud implements ModInitializer {
             }
           }
         }
-        return net.minecraft.world.InteractionResultHolder.pass(stack);
+        return net.minecraft.world.InteractionResult.PASS;
       });
 
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
