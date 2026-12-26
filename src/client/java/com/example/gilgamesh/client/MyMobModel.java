@@ -12,10 +12,12 @@ import com.example.gilgamesh.MyMobEntity;
 
 public class MyMobModel extends HierarchicalModel<MyMobEntity> {
 
-	/* mfFind بلا recursion — getAllParts يتضمن الجزء نفسه وكل أحفاده
-	   (الاستدعاء الذاتي كان StackOverflowError يجمّد تحميل الموارد في العميل) */
+	/* mfFind بلا recursion — getAllParts يتضمن الجزء نفسه وكل أحفاده.
+	   forEach بدل stream لأن نوع الإرجاع يتغير بين الإصدارات (Stream/List). */
 	private ModelPart mfFind(ModelPart p, String name) {
-		return p.getAllParts().stream().filter(c -> c.hasChild(name)).findFirst().map(c -> c.getChild(name)).orElse(null);
+		ModelPart[] out = { null };
+		p.getAllParts().forEach(c -> { if (out[0] == null && c.hasChild(name)) out[0] = c.getChild(name); });
+		return out[0];
 	}
 	private final ModelPart root;
 	private final ModelPart p_head;
